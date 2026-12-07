@@ -57,3 +57,5 @@ Android TV üzerinde kumanda/erişilebilirlik etkileşimi için ayrı cihaz test
 ## Lisans
 
 Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
+
+<!-- AllMy GitHub Notifier webhook acceptance test (2026-12-08): documentation-only; no APK or release changes. -->
