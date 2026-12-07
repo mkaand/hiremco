@@ -1,4 +1,4 @@
-# Hiremco Starter 3.0
+# Hiremco Starter 3.0.1
 
 Hiremco Starter, Android TV'de Hiremco uygulamasını (`com.superdtv`) cihaz
 açıldığında veya ekran uyandığında isteğe bağlı bir gecikmeyle başlatan yardımcı
@@ -31,24 +31,28 @@ anahtarı gecikmenin sonunda yeniden kontrol edilir.
 
 ## Derleme
 
-Proje AGP 8.5.2, Gradle 8.7, Java 17, `compileSdk 34`, `minSdk 27` ve
+Proje AGP 9.5.1, Gradle 9.9.1, Java 17, `compileSdk 34`, `minSdk 27` ve
 `targetSdk 33` kullanır. Depoda wrapper JAR bulunmadığından yerel derleme için
-Gradle 8.7 kurulumu gerekir:
+Gradle 9.9.1 kurulumu gerekir:
 
 ```text
 gradle :app:assembleDebug --stacktrace
 ```
 
-`Build Hiremco Starter APK` GitHub Actions iş akışı `main` dalına her push'ta
+`Build Hiremco Starter APK` GitHub Actions iş akışı `main` dalı push/PR olaylarında
 ve elle çalıştırılabilir. Android SDK platform 34 ile gerçek debug APK derler ve
-`Hiremco-Starter-v3.0-debug` adlı artifact'i yükler.
+`Hiremco-Starter-v3.0.1-debug` adlı artifact'i yükler.
 
 Etiket veya elle tetiklenen `Build signed Hiremco Starter APK` iş akışı, yalnızca
 GitHub Actions sırlarından geçici çalışma dizinine açılan kalıcı yayın anahtarıyla
 `assembleRelease` çalıştırır. Üretilen APK `apksigner` ile doğrulanır ve APK ile
-SHA-256 dosyası birlikte `Hiremco-Starter-v3.0-release` artifact'i olarak yüklenir.
+SHA-256 dosyası birlikte `Hiremco-Starter-v3.0.1-release` artifact'i olarak yüklenir.
 Yayın imzalama bilgileri sağlanmadan bir release görevi çalıştırılırsa derleme
 açık bir hata ile durur; debug imzalama ve debug derlemeleri değişmeden kalır.
+Release sertifikası, önceki yayımlanmış v3.0 APK sertifikasıyla karşılaştırılır.
+`main` dalına `[release:v3.0.1]` işaretli birleşme sonrası imzalı APK ve SHA-256
+başarılı şekilde doğrulanırsa GitHub Release v3.0.1 otomatik oluşturulur.
+Android TV üzerinde kumanda/erişilebilirlik etkileşimi için ayrı cihaz testi gereklidir.
 
 ## Lisans
 
