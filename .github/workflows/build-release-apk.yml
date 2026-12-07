@@ -75,7 +75,7 @@ jobs:
           mkdir -p dist
           cp "${apks[0]}" dist/Hiremco-Starter-v3.0.1.apk
           cd dist
-          sha256sum Hiremco-Starter-v3.0.apk > Hiremco-Starter-v3.0.apk.sha256
+          sha256sum Hiremco-Starter-v3.0.1.apk > Hiremco-Starter-v3.0.1.apk.sha256
 
       - name: Ensure release signing identity matches v3.0
         env:
@@ -95,10 +95,10 @@ jobs:
       - name: Upload signed release artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: Hiremco-Starter-v3.0-release
+          name: Hiremco-Starter-v3.0.1-release
           path: |
-            dist/Hiremco-Starter-v3.0.apk
-            dist/Hiremco-Starter-v3.0.apk.sha256
+            dist/Hiremco-Starter-v3.0.1.apk
+            dist/Hiremco-Starter-v3.0.1.apk.sha256
           if-no-files-found: error
 
       - name: Publish GitHub Release v3.0.1 after verified signing
